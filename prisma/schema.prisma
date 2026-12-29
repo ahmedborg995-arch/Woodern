@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // للنشر: غيّرها إلى "postgresql" وحدّث DATABASE_URL
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  nameEn   String
+  nameAr   String
+  image    String
+  order    Int       @default(0)
+  products Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  nameEn      String
+  nameAr      String
+  descEn      String   @default("")
+  descAr      String   @default("")
+  price       Int      // بالجنيه المصري (EGP)
+  image       String
+  rating      Float    @default(0)
+  reviewCount Int      @default(0)
+  featured    Boolean  @default(false)
+  wood        String   @default("") // walnut | oak
+  woodAr      String   @default("")
+  oldPrice    Int?
+  badge       String?  // مثل: best-seller
+  sku         String   @default("")
+  gallery     String   @default("") // مسارات الصور مفصولة بفاصلة
+  dimensions  String   @default("") // مثل: 28 × 16 × 13 (سم)
+  weightKg    Float?
+  stock       Int      @default(20)
+  createdAt   DateTime @default(now())
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  String
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+// حسابات العملاء
+model Customer {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  orders       Order[]
+  wishlist     WishlistItem[]
+}
+
+model WishlistItem {
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId  String
+  productSlug String
+  createdAt   DateTime @default(now())
+
+  @@id([customerId, productSlug])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  number         String      @unique // مثل: WD-482913
+  status         String      @default("pending")
+  email          String
+  phone          String
+  fullName       String
+  governorate    String
+  city           String
+  address        String
+  shippingMethod String
+  paymentMethod  String
+  couponCode     String?
+  stockReserved  Boolean     @default(false) // هل الطلب حاجز كمية من المخزون حاليًا
+  subtotal       Int
+  discount       Int         @default(0)
+  shipping       Int         @default(0)
+  total          Int
+  createdAt      DateTime    @default(now())
+  items          OrderItem[]
+  customer       Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerId     String?     // فاضي لو الطلب من غير حساب
+}
+
+model OrderItem {
+  id          String @id @default(cuid())
+  order       Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId     String
+  productSlug String
+  name        String
+  wood        String @default("")
+  qty         Int
+  unitPrice   Int
+}
+
+// مصروفات المتجر (صنايعي، خامات، تغليف، إعلانات، سيرفر...)
+model Expense {
+  id        String   @id @default(cuid())
+  title     String
+  category  String
+  payee     String   @default("")
+  amount    Int // إجمالي المبلغ المستحق
+  paid      Int      @default(0) // المدفوع منه
+  date      DateTime
+  note      String   @default("")
+  createdAt DateTime @default(now())
+}

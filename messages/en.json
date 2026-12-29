@@ -1,0 +1,530 @@
+{
+  "Meta": {
+    "title": "WOODERN | Crafted for modern living",
+    "description": "Premium wooden products that bring warmth, elegance and nature closer to you."
+  },
+  "Announcement": {
+    "shipping": "Free shipping on orders over 10000 EGP",
+    "tagline": "Crafted from nature. Made for everyday living.",
+    "track": "Track order"
+  },
+  "Nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About us",
+    "blog": "Blog",
+    "contact": "Contact",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "language": "العربية",
+    "categories": "Categories",
+    "allProducts": "All products",
+    "wishlist": "Wishlist",
+    "menu": "Menu",
+    "mobile": "Mobile navigation",
+    "main": "Main navigation"
+  },
+  "Hero": {
+    "eyebrow": "Nature inspired, modern designed",
+    "title": "WOODERN",
+    "subtitle": "Crafted for modern living.",
+    "body": "Premium wooden products that bring warmth, elegance and nature closer to you.",
+    "cta": "Shop now"
+  },
+  "Features": {
+    "wood": {
+      "title": "Natural wood",
+      "text": "Eco-friendly"
+    },
+    "quality": {
+      "title": "Premium quality",
+      "text": "Built to last"
+    },
+    "delivery": {
+      "title": "Fast delivery",
+      "text": "Across Egypt"
+    },
+    "support": {
+      "title": "Dedicated support",
+      "text": "Always here"
+    }
+  },
+  "Categories": {
+    "eyebrow": "Shop by category",
+    "title": "Discover our wooden collection",
+    "body": "From stylish desk accessories to beautiful home décor.",
+    "cta": "Explore all"
+  },
+  "Products": {
+    "eyebrow": "Best sellers",
+    "title": "Our top picks",
+    "addToCart": "Add to cart",
+    "addToWishlist": "Add to wishlist",
+    "currency": "EGP",
+    "added": "Added to cart"
+  },
+  "Banner": {
+    "title": "Bring nature home",
+    "text": "Timeless wooden pieces for a warmer space.",
+    "cta": "Shop home décor"
+  },
+  "Footer": {
+    "tagline": "Wood · Design · Living",
+    "quickLinks": "Quick links",
+    "customerCare": "Customer care",
+    "followUs": "Follow us",
+    "newsletterTitle": "Join our newsletter",
+    "newsletterText": "Get the latest offers and updates.",
+    "emailPlaceholder": "Your email address",
+    "subscribe": "Subscribe",
+    "subscribed": "Thanks for subscribing!",
+    "invalidEmail": "Please enter a valid email address.",
+    "error": "Something went wrong. Please try again.",
+    "shipping": "Shipping policy",
+    "returns": "Return & refund",
+    "faqs": "FAQs",
+    "support": "Support",
+    "rights": "© {year} WOODERN. All rights reserved.",
+    "inspired": "Inspired by nature"
+  },
+  "Shop": {
+    "metaTitle": "Shop | WOODERN",
+    "metaDescription": "Discover our handcrafted wooden products designed to bring natural beauty to your space.",
+    "title": "Shop",
+    "body": "Discover our handcrafted wooden products designed to bring natural beauty to your space.",
+    "breadcrumb": "Breadcrumb",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "categories": "Categories",
+    "woodType": "Wood type",
+    "priceRange": "Price range",
+    "sortBy": "Sort by",
+    "view": "View",
+    "grid": "Grid view",
+    "list": "List view",
+    "sort": {
+      "featured": "Featured",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "rating": "Top rated"
+    },
+    "woods": {
+      "walnut": "Walnut",
+      "oak": "Oak"
+    },
+    "showing": "Showing {from}–{to} of {total} products",
+    "loadMore": "Load more products",
+    "noResults": "No products match your filters.",
+    "clearFilters": "Clear filters",
+    "showResults": "Show {count} products",
+    "close": "Close",
+    "minPrice": "Minimum price",
+    "maxPrice": "Maximum price",
+    "badge": {
+      "best-seller": "Best seller"
+    },
+    "searchResults": "Results for “{q}”",
+    "clearSearch": "Clear search"
+  },
+  "Product": {
+    "reviews": "{count} reviews",
+    "sku": "SKU: {sku}",
+    "taxNote": "Price includes tax and shipping.",
+    "woodType": "Wood type",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "addToCart": "Add to cart",
+    "addToWishlist": "Add to wishlist",
+    "checkout": "Checkout",
+    "gallery": "Product images",
+    "image": "Show image {n} of {total}",
+    "zoom": "Zoom image",
+    "close": "Close",
+    "features": {
+      "wood": {
+        "title": "Natural wood",
+        "text": "Eco-friendly"
+      },
+      "quality": {
+        "title": "Premium quality",
+        "text": "Built to last"
+      },
+      "handcrafted": {
+        "title": "Handcrafted",
+        "text": "with care"
+      },
+      "gifting": {
+        "title": "Perfect for",
+        "text": "gifting"
+      }
+    },
+    "services": {
+      "shipping": {
+        "title": "Free shipping",
+        "text": "on orders over 10000 EGP"
+      },
+      "returns": {
+        "title": "Easy returns",
+        "text": "14 days returns"
+      },
+      "payment": {
+        "title": "Secure payment",
+        "text": "100% secure checkout"
+      },
+      "returnsMobile": {
+        "title": "Easy returns",
+        "text": "Within 14 days"
+      }
+    },
+    "tabs": {
+      "label": "Product information",
+      "description": "Description",
+      "specifications": "Specifications",
+      "care": "Care instructions",
+      "shipping": "Shipping & returns"
+    },
+    "descIntro": "Our {name} is handcrafted from premium natural wood, combining functionality with timeless design.",
+    "highlights": [
+      "Made from premium natural wood",
+      "Smooth finish with clear natural grain",
+      "Handcrafted with care",
+      "Perfect for home, office, or as a gift"
+    ],
+    "readMore": "Read more",
+    "readLess": "Read less",
+    "specs": {
+      "material": "Material",
+      "dimensions": "Dimensions",
+      "finish": "Finish",
+      "weight": "Weight",
+      "handcrafted": "Handcrafted",
+      "madeIn": "Made in",
+      "materialValue": "Solid {wood} wood",
+      "dimensionsValue": "{dims} cm",
+      "finishValue": "Natural oil finish",
+      "weightValue": "{kg} kg",
+      "yes": "Yes",
+      "egypt": "Egypt"
+    },
+    "care": [
+      "Wipe clean with a soft, dry or slightly damp cloth.",
+      "Avoid prolonged contact with water and direct heat.",
+      "Re-apply natural wood oil every few months to keep the finish rich.",
+      "Keep away from direct sunlight to prevent fading."
+    ],
+    "shippingInfo": [
+      "Free shipping on orders over 10000 EGP, with fast delivery across Egypt.",
+      "Easy returns within 14 days of delivery for unused items.",
+      "Our support team is always here to help with your order."
+    ],
+    "alsoLike": "You may also like",
+    "viewAll": "View all",
+    "added": "Added to cart",
+    "viewCart": "View cart",
+    "inWishlist": "In your wishlist"
+  },
+  "Cart": {
+    "metaTitle": "Your cart | WOODERN",
+    "title": "Your cart",
+    "loading": "Loading your cart…",
+    "cols": {
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "remove": "Remove"
+    },
+    "woodType": "Wood type: {wood}",
+    "inStock": "In stock",
+    "remove": "Remove {name}",
+    "continue": "Continue shopping",
+    "update": "Update cart",
+    "haveCoupon": "Have a coupon?",
+    "applyCode": "Apply code",
+    "couponLabel": "Coupon code",
+    "apply": "Apply",
+    "couponApplied": "Coupon {code} applied: {percent}% off",
+    "couponInvalid": "This coupon code isn't valid.",
+    "couponRemove": "Remove coupon",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping": "Shipping",
+    "free": "Free",
+    "shippingAtCheckout": "Calculated at checkout",
+    "eligible": "You are eligible for free shipping!",
+    "addMore": "Add {amount} more to get free shipping.",
+    "total": "Total",
+    "includingVat": "Including VAT",
+    "checkout": "Proceed to checkout",
+    "checkoutValu": "Checkout with valU",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Looks like you haven't added anything yet.",
+    "shippingIncluded": "Shipping included"
+  },
+  "Checkout": {
+    "metaTitle": "Checkout | WOODERN",
+    "title": "Checkout",
+    "loading": "Loading checkout…",
+    "empty": {
+      "title": "Your cart is empty",
+      "text": "Add something you love before checking out.",
+      "cta": "Continue shopping"
+    },
+    "stepsLabel": "Checkout steps",
+    "step": "Step {n}",
+    "steps": {
+      "details": "Shipping details",
+      "method": "Shipping method",
+      "payment": "Payment",
+      "review": "Review order"
+    },
+    "contact": {
+      "title": "Contact information",
+      "hint": "We'll use this email to send you order updates."
+    },
+    "addressTitle": "Shipping address",
+    "fields": {
+      "email": "Email address",
+      "emailPlaceholder": "Enter your email address",
+      "phone": "Phone number",
+      "phonePlaceholder": "01xxxxxxxxx",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Enter your full name",
+      "governorate": "Governorate",
+      "governoratePlaceholder": "Select your governorate",
+      "city": "City / Area",
+      "cityPlaceholder": "Select or type your city or area",
+      "address": "Address",
+      "addressPlaceholder": "Enter your complete address"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid Egyptian mobile number (01xxxxxxxxx).",
+      "fullName": "Enter your full name (at least 3 characters).",
+      "address": "Enter a complete address (at least 8 characters).",
+      "fix": "Please fix the highlighted fields."
+    },
+    "saveAddress": "Save this address for next time",
+    "toMethod": "Continue to shipping method",
+    "toPayment": "Continue to payment",
+    "toReview": "Continue to review",
+    "back": "Back",
+    "edit": "Edit",
+    "methodTitle": "Choose a shipping method",
+    "methods": {
+      "standard": {
+        "name": "Standard delivery",
+        "desc": "Delivered in {days} business days"
+      },
+      "express": {
+        "name": "Express delivery",
+        "desc": "Delivered in {days} business days"
+      }
+    },
+    "free": "Free",
+    "paymentTitle": "Choose a payment method",
+    "soon": "Coming soon",
+    "payments": {
+      "cod": {
+        "name": "Cash on delivery",
+        "desc": "Pay in cash when your order arrives."
+      },
+      "card": {
+        "name": "Credit / debit card",
+        "desc": "Visa and Mastercard."
+      },
+      "valu": {
+        "name": "valU",
+        "desc": "Buy now, pay later in installments."
+      }
+    },
+    "reviewTitle": "Review your order",
+    "reviewHint": "Please check your details before placing the order.",
+    "contactLabel": "Contact",
+    "shipToLabel": "Ship to",
+    "methodLabel": "Shipping method",
+    "paymentLabel": "Payment method",
+    "placeOrder": "Place order",
+    "placing": "Placing your order…",
+    "orderError": "We couldn't place your order. Please check your details and try again.",
+    "orderErrorServer": "Something went wrong on our side. Please try again in a moment.",
+    "summary": "Order summary",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "qty": "Qty: {qty}",
+    "woodType": "Wood type: {wood}",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "discount": "Discount",
+    "total": "Total",
+    "includingVat": "(Including VAT)",
+    "nextStep": "Calculated at next step",
+    "toggleSummary": "Show or hide order summary",
+    "coupon": {
+      "title": "Have a coupon code?",
+      "placeholder": "Enter coupon code",
+      "apply": "Apply",
+      "applied": "Coupon {code} applied: {percent}% off",
+      "invalid": "This coupon code isn't valid.",
+      "remove": "Remove"
+    },
+    "secure": {
+      "title": "Your payment is secure",
+      "text": "Your information is protected and used only to process your order."
+    },
+    "trust": {
+      "quality": {
+        "title": "Quality guarantee",
+        "text": "Premium wooden products"
+      }
+    },
+    "success": {
+      "title": "Thank you for your order!",
+      "number": "Order number",
+      "text": "We've received your order. We'll contact you on your phone to confirm the delivery details.",
+      "cod": "You'll pay in cash when your order arrives.",
+      "continue": "Continue shopping",
+      "missing": "We couldn't find an order number.",
+      "metaTitle": "Order received | WOODERN"
+    },
+    "orderErrorStock": "Some items in your cart are no longer available in the quantity you chose. Please update your cart and try again.",
+    "shippingIncluded": "Shipping included"
+  },
+  "Pages": {
+    "whatsapp": "Message us on WhatsApp",
+    "about": {
+      "title": "About us",
+      "intro": "WOODERN is a store for wooden products that bring the warmth of nature into modern design.",
+      "sections": [
+        {
+          "title": "What we offer",
+          "text": "Wooden pieces for your desk and home that are both elegant and practical."
+        },
+        {
+          "title": "What we care about",
+          "text": "Good materials, a neat finish and a clear buying experience: the price you see includes tax and shipping."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "intro": "A question about a product or an order? Reach us on WhatsApp or by phone.",
+      "sections": [
+        {
+          "title": "About an existing order",
+          "text": "Have your order number (starts with WD) and the phone number on the order ready."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Returns and exchanges",
+      "intro": "You can exchange or return your product under Egypt's Consumer Protection Law.",
+      "sections": [
+        {
+          "title": "Within 14 days",
+          "text": "You can exchange or return the product for a refund within 14 days of receiving it, with no reason needed and at no cost, as long as it is unused and in its original condition."
+        },
+        {
+          "title": "Defects or mismatch",
+          "text": "If the product is defective or doesn't match its description, you can exchange or return it within 30 days of receiving it."
+        },
+        {
+          "title": "How to request it",
+          "text": "Contact us on WhatsApp or by phone with your order number and we'll arrange pickup and your refund."
+        }
+      ]
+    },
+    "shipping": {
+      "title": "Shipping policy",
+      "intro": "Every product price includes shipping.",
+      "sections": [
+        {
+          "title": "Delivery time",
+          "text": "Standard delivery takes 4 to 6 business days."
+        },
+        {
+          "title": "Payment",
+          "text": "Cash on delivery."
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Frequently asked questions",
+      "intro": "Quick answers to common questions.",
+      "sections": [
+        {
+          "title": "Does the price include shipping?",
+          "text": "Yes, the price includes tax and shipping."
+        },
+        {
+          "title": "When will my order arrive?",
+          "text": "Within 4 to 6 business days."
+        },
+        {
+          "title": "How do I pay?",
+          "text": "In cash on delivery."
+        },
+        {
+          "title": "Can I return a product?",
+          "text": "Yes, within 14 days if it is in its original condition, or 30 days if it is defective."
+        },
+        {
+          "title": "How do I track my order?",
+          "text": "Contact us with your order number on WhatsApp or by phone."
+        }
+      ]
+    }
+  },
+  "Blog": {
+    "soon": "Coming soon",
+    "text": "We're preparing articles about wooden pieces and ideas for your desk and home.",
+    "cta": "Shop now"
+  },
+  "Search": {
+    "placeholder": "Search for a product…",
+    "submit": "Search",
+    "close": "Close search",
+    "none": "No matching products",
+    "all": "See all results"
+  },
+  "Wishlist": {
+    "title": "Wishlist",
+    "loading": "Loading…",
+    "empty": "You have no favorites yet. Tap the heart on any product to save it here.",
+    "cta": "Browse products",
+    "guest": "Sign in to keep your wishlist on all your devices.",
+    "signIn": "Sign in"
+  },
+  "Account": {
+    "title": "My account",
+    "login": "Sign in",
+    "register": "Create account",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "wait": "Please wait…",
+    "logout": "Sign out",
+    "welcome": "Hello, {name}",
+    "orders": "My orders",
+    "noOrders": "No orders yet.",
+    "wishlist": "My wishlist",
+    "errors": {
+      "invalid": "Wrong email or password.",
+      "exists": "This email already has an account.",
+      "validation": "Check your name, email and password.",
+      "locked": "Too many attempts. Try again in 15 minutes.",
+      "server": "Something went wrong. Try again."
+    },
+    "status": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
+  }
+}
