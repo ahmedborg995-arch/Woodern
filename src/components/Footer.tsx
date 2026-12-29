@@ -95,6 +95,14 @@ export default function Footer() {
       <div className="border-t border-cream/15">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-cream/70 sm:px-6 sm:flex-row">
           <p>{t("rights", { year: new Date().getFullYear() })}</p>
+          <nav className="flex gap-4">
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-cream">
+              {t("privacy")}
+            </Link>
+            <Link href="/terms" className="underline underline-offset-2 hover:text-cream">
+              {t("terms")}
+            </Link>
+          </nav>
           <p className="flex items-center gap-2">
             <Leaf size={14} aria-hidden="true" />
             {t("inspired")}

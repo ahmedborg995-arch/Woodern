@@ -9,7 +9,7 @@ import { getCategories, type Locale } from "@/lib/data";
 import { site } from "@/lib/site";
 
 // صفحات المعلومات: النصوص كلها في messages/ar.json و en.json تحت "Pages"
-const PAGES = ["about", "contact", "returns", "shipping", "faqs"] as const;
+const PAGES = ["about", "contact", "returns", "shipping", "faqs", "privacy", "terms"] as const;
 type PageKey = (typeof PAGES)[number];
 interface Section {
   title: string;

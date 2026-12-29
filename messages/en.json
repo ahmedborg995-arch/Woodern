@@ -4,7 +4,7 @@
     "description": "Premium wooden products that bring warmth, elegance and nature closer to you."
   },
   "Announcement": {
-    "shipping": "Free shipping on orders over 10000 EGP",
+    "shipping": "All prices include shipping",
     "tagline": "Crafted from nature. Made for everyday living.",
     "track": "Track order"
   },
@@ -86,7 +86,9 @@
     "faqs": "FAQs",
     "support": "Support",
     "rights": "© {year} WOODERN. All rights reserved.",
-    "inspired": "Inspired by nature"
+    "inspired": "Inspired by nature",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
   },
   "Shop": {
     "metaTitle": "Shop | WOODERN",
@@ -162,8 +164,8 @@
     },
     "services": {
       "shipping": {
-        "title": "Free shipping",
-        "text": "on orders over 10000 EGP"
+        "title": "Shipping included",
+        "text": "In the product price"
       },
       "returns": {
         "title": "Easy returns",
@@ -215,7 +217,7 @@
       "Keep away from direct sunlight to prevent fading."
     ],
     "shippingInfo": [
-      "Free shipping on orders over 10000 EGP, with fast delivery across Egypt.",
+      "The price includes shipping. Standard delivery across Egypt takes 4 to 6 business days.",
       "Easy returns within 14 days of delivery for unused items.",
       "Our support team is always here to help with your order."
     ],
@@ -253,9 +255,6 @@
     "discount": "Discount",
     "shipping": "Shipping",
     "free": "Free",
-    "shippingAtCheckout": "Calculated at checkout",
-    "eligible": "You are eligible for free shipping!",
-    "addMore": "Add {amount} more to get free shipping.",
     "total": "Total",
     "includingVat": "Including VAT",
     "checkout": "Proceed to checkout",
@@ -474,6 +473,70 @@
         {
           "title": "How do I track my order?",
           "text": "Contact us with your order number on WhatsApp or by phone."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "What data WOODERN collects, why, and your choices. Last updated: 29 December 2026.",
+      "sections": [
+        {
+          "title": "Data we collect",
+          "text": "When you order: your name, email, mobile number, delivery address and order details. When you create an account: your name, email and password (stored hashed, not as plain text), your wishlist and your orders. When you subscribe to the newsletter: your email."
+        },
+        {
+          "title": "How we use it",
+          "text": "To prepare and deliver your order, contact you about it, run your account, handle returns, and send the newsletter if you subscribed."
+        },
+        {
+          "title": "Who receives it",
+          "text": "Our team and the delivery company handling your order. New order details are sent to our team through Telegram, and the website is hosted by Railway, so data may be processed on servers outside Egypt. We do not sell your data."
+        },
+        {
+          "title": "Cookies and browser storage",
+          "text": "If you sign in, we use a cookie to keep you signed in for up to 30 days. Your browser also stores your cart, discount code, guest wishlist and, if you choose to save it, your delivery address. We do not use advertising cookies. You can clear these from your browser settings."
+        },
+        {
+          "title": "How long we keep it",
+          "text": "As long as needed to serve your orders and account and to meet legal and accounting obligations."
+        },
+        {
+          "title": "Your rights",
+          "text": "You can ask to see, correct or delete your data, or unsubscribe from the newsletter. Contact us on WhatsApp or by phone at 01055741868. Some order records may have to be kept by law."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms apply when you use the WOODERN website or order from it. Last updated: 29 December 2026.",
+      "sections": [
+        {
+          "title": "Orders",
+          "text": "Please enter correct contact and delivery details. An order depends on the product being available. We may contact you to confirm it, and if we cannot fulfil it we will tell you."
+        },
+        {
+          "title": "Prices and payment",
+          "text": "Prices are in Egyptian pounds and include tax and shipping. Payment is cash on delivery. Prices may change, but not for an order already placed."
+        },
+        {
+          "title": "Delivery",
+          "text": "Standard delivery takes 4 to 6 business days."
+        },
+        {
+          "title": "Cancellation and returns",
+          "text": "To cancel before delivery, contact us. Returns and exchanges follow our returns policy and Egypt's Consumer Protection Law No. 181 of 2018."
+        },
+        {
+          "title": "Natural wood",
+          "text": "Wood is a natural material, so grain and colour may differ slightly from the photos. This does not limit your rights if a product is defective or not as described."
+        },
+        {
+          "title": "Your account",
+          "text": "Keep your password private and tell us if you think someone else is using your account."
+        },
+        {
+          "title": "Content and law",
+          "text": "The WOODERN name, logo, text and images may not be used without our permission. Egyptian law applies to these terms."
         }
       ]
     }

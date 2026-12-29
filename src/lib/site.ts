@@ -8,9 +8,6 @@ export const site = {
 export const PRICE_MIN = 100;
 export const PRICE_MAX = 100000;
 
-// الشحن المجاني للطلبات من هذا المبلغ فما فوق (جنيه)
-export const FREE_SHIPPING_MIN = 10000;
-
 // أكواد الخصم: الكود → نسبة الخصم %  (مثال للتجربة، عدّلها أو احذفها)
 export const coupons: Record<string, number> = {
   WOODERN10: 10,
