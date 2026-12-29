@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "prisma db push --skip-generate && tsx prisma/seed.ts && next start",
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
@@ -19,8 +19,10 @@
     "lucide-react": "^1.92.0",
     "next": "^15.5.29",
     "next-intl": "^4.17.3",
+    "prisma": "^6.19.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -28,9 +30,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.35",
-    "prisma": "^6.19.3",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.16",
     "typescript": "~5.9"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
