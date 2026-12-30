@@ -3,6 +3,10 @@ export const site = {
   phone: "01055741868",
   phoneHref: "tel:+201055741868",
   currency: { en: "EGP", ar: "ج.م" },
+  // اكتب البيانات الحقيقية هنا، وأي خانة فاضية لا تظهر في الموقع
+  email: "",
+  address: { ar: "", en: "" },
+  social: { facebook: "", instagram: "", youtube: "", pinterest: "" },
 };
 
 export const PRICE_MIN = 100;

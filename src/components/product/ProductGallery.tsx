@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Leaf, Search, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import WishlistButton from "../WishlistButton";
+import { imageAlt } from "@/lib/image-alts";
 
 export default function ProductGallery({
   slug,
@@ -18,7 +19,10 @@ export default function ProductGallery({
   badge?: string | null;
 }) {
   const t = useTranslations("Product");
+  const locale = useLocale();
   const [active, setActive] = useState(0);
+  const altFor = (src: string, i: number) =>
+    imageAlt(src, locale, i === 0 ? name : `${name} (${t("image", { n: i + 1, total: images.length })})`);
   const [zoom, setZoom] = useState(false);
   const multiple = images.length > 1;
 
@@ -44,13 +48,12 @@ export default function ProductGallery({
           <button
             type="button"
             onClick={() => setActive(i)}
-            aria-label={t("image", { n: i + 1, total: images.length })}
             aria-current={i === active}
             className={`relative block aspect-square w-full overflow-hidden rounded-lg border-2 transition-colors ${
               i === active ? "border-forest" : "border-transparent hover:border-forest/40"
             }`}
           >
-            <Image src={src} alt="" fill sizes="96px" className="object-cover" />
+            <Image src={src} alt={altFor(src, i)} fill sizes="96px" className="object-cover" />
           </button>
         </li>
       ))}
@@ -63,7 +66,7 @@ export default function ProductGallery({
         <Image
           key={images[active]}
           src={images[active]}
-          alt={name}
+          alt={altFor(images[active], active)}
           fill
           priority
           sizes="(min-width: 1024px) 45vw, 100vw"
@@ -108,7 +111,7 @@ export default function ProductGallery({
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/80 p-4" role="dialog" aria-modal="true" aria-label={name}>
           <button type="button" aria-label={t("close")} className="absolute inset-0 cursor-zoom-out" onClick={() => setZoom(false)} />
           <div className="relative aspect-[7/5] w-full max-w-5xl overflow-hidden rounded-xl">
-            <Image src={images[active]} alt={name} fill sizes="90vw" className="object-contain" />
+            <Image src={images[active]} alt={altFor(images[active], active)} fill sizes="90vw" className="object-contain" />
           </div>
           <button
             type="button"

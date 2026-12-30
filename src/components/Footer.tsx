@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Leaf } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { site } from "@/lib/site";
 import NewsletterForm from "./NewsletterForm";
 import { FacebookIcon, InstagramIcon, PinterestIcon, YoutubeIcon } from "./SocialIcons";
 
@@ -19,12 +20,13 @@ const care = [
   { href: "/contact", key: "support" },
 ] as const;
 
+// تظهر فقط الحسابات التي لها رابط في lib/site.ts
 const socials = [
-  { name: "Facebook", Icon: FacebookIcon },
-  { name: "Instagram", Icon: InstagramIcon },
-  { name: "YouTube", Icon: YoutubeIcon },
-  { name: "Pinterest", Icon: PinterestIcon },
-];
+  { name: "Facebook", Icon: FacebookIcon, href: site.social.facebook },
+  { name: "Instagram", Icon: InstagramIcon, href: site.social.instagram },
+  { name: "YouTube", Icon: YoutubeIcon, href: site.social.youtube },
+  { name: "Pinterest", Icon: PinterestIcon, href: site.social.pinterest },
+].filter((s) => s.href);
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -35,11 +37,16 @@ export default function Footer() {
 
   return (
     <footer className="bg-forest-deep text-cream">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.4fr]">
+      <div className={`mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 ${socials.length ? "lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.4fr]" : "lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]"}`}>
         <div>
           <Image src="/images/logo.png" alt="" width={64} height={45} className="brightness-0 invert opacity-80" />
           <p className="font-display mt-2 text-3xl tracking-wide rtl:tracking-normal">{brand}</p>
           <p className="mt-1 text-xs tracking-[0.2em] text-cream/70 rtl:tracking-normal">{t("tagline")}</p>
+          {site.email && (
+            <a href={`mailto:${site.email}`} dir="ltr" className={`mt-4 inline-block ${link}`}>
+              {site.email}
+            </a>
+          )}
         </div>
 
         <nav aria-label={t("quickLinks")}>
@@ -68,22 +75,26 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div>
-          <h2 className={colTitle}>{t("followUs")}</h2>
-          <ul className="flex gap-3">
-            {socials.map(({ name, Icon }) => (
-              <li key={name}>
-                <a
-                  href="#"
-                  aria-label={name}
-                  className="grid size-9 place-items-center rounded-full bg-sand text-forest transition-colors hover:bg-white"
-                >
-                  <Icon />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {socials.length > 0 && (
+          <div>
+            <h2 className={colTitle}>{t("followUs")}</h2>
+            <ul className="flex gap-3">
+              {socials.map(({ name, Icon, href }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    className="grid size-9 place-items-center rounded-full bg-sand text-forest transition-colors hover:bg-white"
+                  >
+                    <Icon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div>
           <h2 className={colTitle}>{t("newsletterTitle")}</h2>

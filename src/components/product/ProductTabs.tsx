@@ -13,14 +13,12 @@ const TABS = ["description", "specifications", "care", "shipping"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function ProductTabs({
-  intro,
   description,
   highlights,
   specs,
   care,
   shipping,
 }: {
-  intro: string;
   description: string;
   highlights: string[];
   specs: Spec[];
@@ -80,7 +78,6 @@ export default function ProductTabs({
           <div>
             <div>
               <div className={`space-y-3 text-sm leading-relaxed text-ink/85 ${expanded ? "" : "max-lg:line-clamp-4"}`}>
-                <p>{intro}</p>
                 <p>{description}</p>
               </div>
               <button

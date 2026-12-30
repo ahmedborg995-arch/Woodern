@@ -134,7 +134,7 @@ export async function POST(req: Request) {
             items,
           }),
         );
-        return NextResponse.json({ ok: true, number });
+        return NextResponse.json({ ok: true, number, total: totals.total });
       } catch (e) {
         if (e instanceof OutOfStockError) {
           return NextResponse.json({ ok: false, error: "stock", slug: e.message }, { status: 409 });

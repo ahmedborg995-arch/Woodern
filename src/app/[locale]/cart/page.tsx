@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import CartView from "@/components/cart/CartView";
 import { getAllProducts, getCategories, type Locale } from "@/lib/data";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic"; // المخزون لازم يكون محدّث
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

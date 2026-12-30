@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -14,7 +15,7 @@ import { PAGE_SIZE, getCategories, getShopProducts, parseShopQuery, type Locale 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Shop" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMeta({ locale, path: "/shop", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function ShopPage({

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { Ban, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/lib/cart";
 
@@ -22,30 +22,38 @@ export default function AddToCartButton({
 }) {
   const t = useTranslations("Products");
   const { add } = useCart();
-  const [added, setAdded] = useState(false);
+  const [state, setState] = useState<"idle" | "added" | "stock" | "error">("idle");
+  const added = state === "added";
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  function onClick() {
-    add(slug, wood, 1);
-    setAdded(true);
+  async function onClick() {
+    const res = await add(slug, wood, 1);
+    setState(res.ok ? "added" : res.reason);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setAdded(false), 1600);
+    timer.current = setTimeout(() => setState("idle"), 1600);
   }
 
+  const failed = state === "stock" ? t("maxReached") : state === "error" ? t("cartError") : "";
+
   return (
-    <button type="button" aria-label={label} onClick={onClick} className={className}>
+    <button type="button" aria-label={label} title={failed || undefined} onClick={onClick} className={className}>
       {added ? (
         <>
           <Check size={showAddedText ? 14 : 18} aria-hidden="true" />
           {showAddedText && t("added")}
         </>
+      ) : failed ? (
+        <>
+          <Ban size={showAddedText ? 14 : 18} aria-hidden="true" />
+          {showAddedText && failed}
+        </>
       ) : (
         children
       )}
       <span role="status" className="sr-only">
-        {added ? t("added") : ""}
+        {added ? t("added") : failed}
       </span>
     </button>
   );

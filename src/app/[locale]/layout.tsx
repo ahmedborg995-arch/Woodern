@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import Tracking from "@/components/Tracking";
+import { siteUrl } from "@/lib/seo";
 import MobileTabBar from "@/components/MobileTabBar";
 import { AccountProvider } from "@/lib/account";
 import { CartProvider } from "@/lib/cart";
@@ -26,7 +28,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Meta" });
-  return { title: t("title"), description: t("description"), icons: { icon: "/logo.png" } };
+  return { metadataBase: new URL(siteUrl()), title: t("title"), description: t("description"), icons: { icon: "/logo.png" } };
 }
 
 export default async function LocaleLayout({
@@ -55,6 +57,7 @@ export default async function LocaleLayout({
             <AccountProvider>
               {children}
               <MobileTabBar />
+              <Tracking />
             </AccountProvider>
           </CartProvider>
         </NextIntlClientProvider>

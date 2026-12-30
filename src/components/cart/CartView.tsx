@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowLeft,
@@ -26,7 +26,7 @@ import { useCart } from "@/lib/cart";
 import type { ProductView } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
 
-function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange: (n: number) => void }) {
+function Stepper({ qty, max, name, onChange }: { qty: number; max: number; name: string; onChange: (n: number) => void }) {
   const t = useTranslations("Product");
   const btn = "grid size-10 place-items-center text-forest hover:bg-sand disabled:opacity-40";
   return (
@@ -35,7 +35,7 @@ function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange:
         <Minus size={16} />
       </button>
       <output className="grid w-10 place-items-center text-sm">{qty}</output>
-      <button type="button" className={btn} aria-label={t("increase")} disabled={qty >= 99} onClick={() => onChange(qty + 1)}>
+      <button type="button" className={btn} aria-label={t("increase")} disabled={qty >= Math.min(99, max)} onClick={() => onChange(qty + 1)}>
         <Plus size={16} />
       </button>
     </div>
@@ -63,6 +63,18 @@ export default function CartView({ products }: { products: ProductView[] }) {
     const product = bySlug.get(l.slug);
     return product ? [{ ...l, product }] : [];
   });
+
+  // لو المخزون قلّ عن الكمية المحفوظة في السلة نقللها
+  useEffect(() => {
+    if (!ready) return;
+    for (const l of lines) {
+      const stock = products.find((p) => p.slug === l.slug)?.stock;
+      if (stock && l.qty > stock) setQty(l.slug, l.wood, stock);
+    }
+  }, [ready, lines, products, setQty]);
+
+  const hasSoldOut = items.some((i) => i.product.stock < 1);
+  const stockNote = (stock: number) => (stock < 1 ? prod("soldOut") : stock === 1 ? prod("lastPiece") : t("inStock"));
 
   const subtotal = items.reduce((sum, i) => sum + i.product.price * i.qty, 0);
   const discount = coupon ? Math.round((subtotal * coupon.percent) / 100) : 0;
@@ -184,14 +196,14 @@ export default function CartView({ products }: { products: ProductView[] }) {
                           {i.wood && <p className="mt-1 text-xs text-ink/70">{t("woodType", { wood: woodLabel(i.wood) })}</p>}
                           <p className="mt-1.5 flex items-center gap-1.5 text-xs text-forest">
                             <CircleCheck size={14} aria-hidden="true" />
-                            {t("inStock")}
+                            {stockNote(i.product.stock)}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="py-5 text-center">{money(i.product.price)}</td>
                     <td className="py-5 text-center">
-                      <Stepper qty={i.qty} name={i.product.name} onChange={(n) => setQty(i.slug, i.wood, n)} />
+                      <Stepper qty={i.qty} max={i.product.stock} name={i.product.name} onChange={(n) => setQty(i.slug, i.wood, n)} />
                     </td>
                     <td className="py-5 text-center">{money(i.product.price * i.qty)}</td>
                     <td className="py-5 text-center">{trash(i.product.name, i.slug, i.wood)}</td>
@@ -235,10 +247,10 @@ export default function CartView({ products }: { products: ProductView[] }) {
                   {i.wood && <p className="mt-1 text-sm text-ink/70">{t("woodType", { wood: woodLabel(i.wood) })}</p>}
                   <p className="mt-1.5 flex items-center gap-1.5 text-sm text-forest">
                     <CircleCheck size={16} aria-hidden="true" />
-                    {t("inStock")}
+                    {stockNote(i.product.stock)}
                   </p>
                   <div className="mt-3 flex items-center justify-between gap-2">
-                    <Stepper qty={i.qty} name={i.product.name} onChange={(n) => setQty(i.slug, i.wood, n)} />
+                    <Stepper qty={i.qty} max={i.product.stock} name={i.product.name} onChange={(n) => setQty(i.slug, i.wood, n)} />
                     {trash(i.product.name, i.slug, i.wood)}
                   </div>
                 </div>
@@ -338,6 +350,11 @@ export default function CartView({ products }: { products: ProductView[] }) {
           </div>
 
           <div className="mt-5 space-y-3">
+            {hasSoldOut ? (
+              <p role="alert" className="text-sm text-red-700">
+                {t("removeSoldOut")}
+              </p>
+            ) : (
             <Link
               href="/checkout"
               className="flex items-center justify-center gap-2 rounded-md bg-forest py-3.5 text-sm font-medium text-cream transition-colors hover:bg-forest-deep"
@@ -345,6 +362,7 @@ export default function CartView({ products }: { products: ProductView[] }) {
               <Lock size={16} aria-hidden="true" />
               {t("checkout")}
             </Link>
+            )}
             <button
               type="button"
               disabled

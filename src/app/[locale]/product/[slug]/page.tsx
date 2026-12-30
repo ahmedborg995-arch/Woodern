@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gift, Headset, Leaf, Package, ShieldCheck, Truck } from "lucide-react";
+import { Banknote, Gift, Headset, Leaf, Package, RefreshCw, ShieldCheck, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Announcement from "@/components/Announcement";
@@ -13,8 +13,10 @@ import ProductTabs, { type Spec } from "@/components/product/ProductTabs";
 import RelatedProducts from "@/components/product/RelatedProducts";
 import { getCategories, getProduct, getRelatedProducts, type Locale } from "@/lib/data";
 import Price from "@/components/Price";
+import { TrackView } from "@/components/Tracking";
+import { localePath, pageMeta, siteUrl } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic"; // المخزون لازم يكون محدّث
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -23,7 +25,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const product = await getProduct(locale as Locale, slug);
   if (!product) return {};
   const brand = (await getTranslations({ locale, namespace: "Hero" }))("title");
-  return { title: `${product.name} | ${brand}`, description: product.desc };
+  return pageMeta({
+    locale,
+    path: `/product/${product.slug}`,
+    title: `${product.name} | ${brand}`,
+    description: product.desc,
+    image: `/api/og/${product.slug}?v=${encodeURIComponent(product.image.split("/").pop() ?? "")}`,
+  });
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
@@ -51,10 +59,38 @@ export default async function ProductPage({ params }: { params: Params }) {
   specs.push({ label: t("specs.handcrafted"), value: t("specs.yes") });
   specs.push({ label: t("specs.madeIn"), value: t("specs.egypt") });
 
+  // مقدمة قصيرة (أول جملة) تحت السعر، والوصف الكامل في تاب "الوصف" فقط
+  const shortDesc = product.desc.split(/(?<=[.!؟])\s/)[0];
+
+  // منتجات القشرة: لا نقول عنها "خشب طبيعي" بدون توضيح
+  const isVeneer = /قشرة|veneer|covered with/i.test(product.wood);
+  const highlights = [...(t.raw("highlights") as string[])];
+  if (isVeneer) highlights.splice(0, 1, t("veneer.title"), t("veneer.explain"));
+
   const badge = product.badge ? shop(`badge.${product.badge}` as "badge.best-seller") : null;
+
+  const base = siteUrl();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.desc,
+    image: (product.gallery.length ? product.gallery : [product.image]).map((src) => base + src),
+    sku: product.sku || product.slug,
+    brand: { "@type": "Brand", name: "WOODERN" },
+    offers: {
+      "@type": "Offer",
+      url: base + localePath(locale, `/product/${product.slug}`),
+      price: product.price,
+      priceCurrency: "EGP",
+      availability: `https://schema.org/${product.stock > 0 ? "InStock" : "OutOfStock"}`,
+    },
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <TrackView slug={product.slug} name={product.name} price={product.price} />
       <Announcement />
       <Header categories={categories} />
       <main className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:py-8">
@@ -98,10 +134,21 @@ export default async function ProductPage({ params }: { params: Params }) {
             </div>
 
             <Price price={product.price} oldPrice={product.oldPrice} className="mt-4 text-3xl font-medium text-ink" />
-            <p className="mt-2 text-sm text-ink/70">{t("taxNote")}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink/85">
+              {[
+                { Icon: Truck, k: "shipping" },
+                { Icon: Banknote, k: "cod" },
+                { Icon: RefreshCw, k: "returns" },
+              ].map(({ Icon, k }) => (
+                <li key={k} className="flex items-center gap-1.5">
+                  <Icon size={16} className="shrink-0 text-forest" aria-hidden="true" />
+                  {t(`perks.${k}` as "perks.cod")}
+                </li>
+              ))}
+            </ul>
             <hr className="my-5 hidden border-forest/15 lg:block" />
 
-            <p className="mt-3 max-w-xl leading-relaxed text-ink/85 lg:mt-0">{product.desc}</p>
+            <p className="mt-3 max-w-xl leading-relaxed text-ink/85 lg:mt-0">{shortDesc}</p>
             {product.wood && (
               <p className="mt-3 text-sm text-ink">
                 <span className="font-medium">{t("woodType")}:</span> {product.wood}
@@ -119,9 +166,9 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <li key={k} className="flex items-center gap-2.5 text-xs leading-snug">
                   <Icon size={26} strokeWidth={1.3} className="shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    {t(`features.${k}.title` as "features.wood.title")}
+                    {t(`features.${isVeneer && k === "wood" ? "veneer" : k}.title` as "features.wood.title")}
                     <br />
-                    {t(`features.${k}.text` as "features.wood.text")}
+                    {t(`features.${isVeneer && k === "wood" ? "veneer" : k}.text` as "features.wood.text")}
                   </span>
                 </li>
               ))}
@@ -130,6 +177,9 @@ export default async function ProductPage({ params }: { params: Params }) {
             <div className="mt-6 lg:mt-2">
               <ProductPurchase
                 slug={product.slug}
+                stock={product.stock}
+                price={product.price}
+                oldPrice={product.oldPrice}
               />
             </div>
 
@@ -180,9 +230,8 @@ export default async function ProductPage({ params }: { params: Params }) {
 
           <div className="min-w-0 self-start lg:col-start-1 lg:row-start-2">
             <ProductTabs
-            intro={t("descIntro", { name: product.name })}
             description={product.desc}
-            highlights={t.raw("highlights") as string[]}
+            highlights={highlights}
             specs={specs}
             care={t.raw("care") as string[]}
             shipping={t.raw("shippingInfo") as string[]}
@@ -195,6 +244,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </div>
       </main>
       <Footer />
+      <div className="h-20 md:hidden" aria-hidden="true" />
     </>
   );
 }

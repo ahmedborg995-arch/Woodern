@@ -29,6 +29,7 @@ export interface ProductView {
   gallery: string[];
   dimensions: string;
   weightKg: number | null;
+  stock: number;
   searchText: string; // الاسم والوصف باللغتين (للبحث)
 }
 
@@ -92,6 +93,7 @@ export async function getAllProducts(locale: Locale): Promise<ProductView[]> {
       gallery: p.gallery ? p.gallery.split(",").filter(Boolean) : [p.image],
       dimensions: p.dimensions,
       weightKg: p.weightKg,
+      stock: Math.max(0, p.stock),
       searchText: normalizeSearch(
         [p.nameEn, p.nameAr, p.descEn, p.descAr, p.sku, p.wood, p.woodAr, p.category.nameEn, p.category.nameAr].join(" "),
       ),

@@ -6,6 +6,7 @@ import Announcement from "@/components/Announcement";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getCategories, type Locale } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 // صفحات المعلومات: النصوص كلها في messages/ar.json و en.json تحت "Pages"
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, page } = await params;
   if (!PAGES.includes(page as PageKey)) return {};
   const t = await getTranslations({ locale, namespace: "Pages" });
-  return { title: t(`${page as PageKey}.title`), description: t(`${page as PageKey}.intro`) };
+  return pageMeta({ locale, path: `/${page}`, title: t(`${page as PageKey}.title`), description: t(`${page as PageKey}.intro`) });
 }
 
 export default async function InfoPage({ params }: { params: Params }) {
@@ -63,6 +64,19 @@ export default async function InfoPage({ params }: { params: Params }) {
               <span dir="ltr">{site.phone}</span>
             </a>
           </div>
+        )}
+
+        {key === "contact" && (site.email || site.address.ar) && (
+          <address className="mt-5 space-y-1 text-center text-sm not-italic text-ink/85">
+            {site.email && (
+              <p>
+                <a href={`mailto:${site.email}`} dir="ltr" className="text-forest underline underline-offset-2">
+                  {site.email}
+                </a>
+              </p>
+            )}
+            {site.address.ar && <p>{site.address[locale === "ar" ? "ar" : "en"]}</p>}
+          </address>
         )}
 
         <div className="mt-8 space-y-4">

@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Breadcrumb from "@/components/Breadcrumb";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useCart } from "@/lib/cart";
+import { track } from "@/lib/analytics";
 import { validateContact, type ContactForm, type FormErrors } from "@/lib/checkout";
 import type { ProductView } from "@/lib/data";
 import { citySuggestions, governorates } from "@/lib/egypt";
@@ -104,6 +105,16 @@ export default function CheckoutView({ products }: { products: ProductView[] }) 
   });
   const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
   const totals = calcTotals(subtotal, coupon?.percent ?? 0, method);
+  const trackItems = items.map((i) => ({ slug: i.slug, name: i.product.name, price: i.product.price, qty: i.qty }));
+
+  // InitiateCheckout مرة واحدة لما صفحة الدفع تفتح وفيها منتجات
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (!ready || tracked.current || items.length === 0) return;
+    tracked.current = true;
+    track("checkout", trackItems, totals.total);
+  });
+
   const woodLabel = (w: string) => (w === "walnut" || w === "oak" ? shop(`woods.${w}`) : w);
   const govLabel = (v: string) => {
     const g = governorates.find((x) => x.value === v);
@@ -156,6 +167,7 @@ export default function CheckoutView({ products }: { products: ProductView[] }) 
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.number) {
+        track("purchase", trackItems, data.total ?? totals.total, data.number);
         router.push(`/checkout/success?order=${data.number}`);
         return;
       }

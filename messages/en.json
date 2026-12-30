@@ -62,7 +62,9 @@
     "addToCart": "Add to cart",
     "addToWishlist": "Add to wishlist",
     "currency": "EGP",
-    "added": "Added to cart"
+    "added": "Added to cart",
+    "maxReached": "No more in stock",
+    "cartError": "Try again"
   },
   "Banner": {
     "title": "Bring nature home",
@@ -160,6 +162,10 @@
       "gifting": {
         "title": "Perfect for",
         "text": "gifting"
+      },
+      "veneer": {
+        "title": "Natural",
+        "text": "wood veneer"
       }
     },
     "services": {
@@ -187,7 +193,6 @@
       "care": "Care instructions",
       "shipping": "Shipping & returns"
     },
-    "descIntro": "Our {name} is handcrafted from premium natural wood, combining functionality with timeless design.",
     "highlights": [
       "Made from premium natural wood",
       "Smooth finish with clear natural grain",
@@ -225,7 +230,22 @@
     "viewAll": "View all",
     "added": "Added to cart",
     "viewCart": "View cart",
-    "inWishlist": "In your wishlist"
+    "inWishlist": "In your wishlist",
+    "perks": {
+      "shipping": "Shipping included",
+      "cod": "Cash on delivery",
+      "returns": "14-day returns"
+    },
+    "codNote": "Cash on delivery: pay when your order arrives",
+    "lastPiece": "Last piece available",
+    "soldOut": "Out of stock",
+    "maxQty": "Maximum available: {count}",
+    "stockLimit": "That's more than we have in stock. In your cart now: {count}",
+    "cartError": "Couldn't add it, please try again",
+    "veneer": {
+      "title": "Blockboard with natural wood veneer",
+      "explain": "What that means: a core of glued wood strips (blockboard) faced with a thin layer of real wood. The grain is real, but it isn't solid wood."
+    }
   },
   "Cart": {
     "metaTitle": "Your cart | WOODERN",
@@ -261,7 +281,8 @@
     "checkoutValu": "Checkout with valU",
     "emptyTitle": "Your cart is empty",
     "emptyText": "Looks like you haven't added anything yet.",
-    "shippingIncluded": "Shipping included"
+    "shippingIncluded": "Shipping included",
+    "removeSoldOut": "Remove sold-out items from your cart to check out."
   },
   "Checkout": {
     "metaTitle": "Checkout | WOODERN",
@@ -478,7 +499,7 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "intro": "What data WOODERN collects, why, and your choices. Last updated: 29 December 2026.",
+      "intro": "What data WOODERN collects, why, and your choices. Last updated: 30 December 2026.",
       "sections": [
         {
           "title": "Data we collect",
@@ -494,7 +515,7 @@
         },
         {
           "title": "Cookies and browser storage",
-          "text": "If you sign in, we use a cookie to keep you signed in for up to 30 days. Your browser also stores your cart, discount code, guest wishlist and, if you choose to save it, your delivery address. We do not use advertising cookies. You can clear these from your browser settings."
+          "text": "If you sign in, we use a cookie to keep you signed in for up to 30 days. Your browser also stores your cart, discount code, guest wishlist and, if you choose to save it, your delivery address. We also use Google Analytics and Meta Pixel to measure visits and ad performance; they use cookies and receive data about your browsing and order (products and value). Your browser stores which ad brought you for 30 days. You can clear or block these in your browser settings."
         },
         {
           "title": "How long we keep it",
